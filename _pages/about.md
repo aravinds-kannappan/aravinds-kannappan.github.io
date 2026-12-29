@@ -10,4 +10,4 @@ redirect_from:
   - /about.html
 ---
 
-I build AI systems and study how they fail. I’ve founded [two startups](#experience) and worked on how vision models recognize galaxies at [EleutherAI](https://www.eleuther.ai/).
+I build AI systems and study how they fail. I’m a [two-time founder](#experience) trained in applied statistics. My [research](#research) and [open-source work](#evals) explore what models learn and how they behave in practice.
