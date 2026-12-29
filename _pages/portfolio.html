@@ -1,14 +1,9 @@
 ---
-layout: archive
+layout: profile
 title: "Portfolio"
 permalink: /portfolio/
-author_profile: true
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
+<p>Explore my <a href="/#evals">AI evaluations</a> or browse the complete project archive below.</p>
+{% for post in site.portfolio reversed %}
+  {% include collection-entry.html %}
 {% endfor %}
-

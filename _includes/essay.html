@@ -1,0 +1,21 @@
+<article class="essay">
+  <header>
+    <div class="dateline">
+      <img src="/images/star.svg" alt="" width="16" height="16">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time>
+      <span>{{ site.author.name }}</span>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="topics">{{ page.tags | join: " · " | escape }}</p>
+  </header>
+  <div class="reader">
+    <aside class="contents" hidden>
+      <details open>
+        <summary>On this page</summary>
+        <ol></ol>
+      </details>
+    </aside>
+    <div class="prose">{{ content }}</div>
+  </div>
+</article>
+{% include footer/custom.html %}

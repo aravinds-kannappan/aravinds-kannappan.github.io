@@ -1,11 +1,8 @@
 ---
-layout: archive
-title: "Founder"
+layout: profile
+title: "Founder notes"
 permalink: /entrepreneurship/
-author_profile: true
 ---
-
-{% include base_path %}
 
 Building startups taught me things that no course or research role could, about tradeoffs under uncertainty, the cost of technical debt at the worst possible time, and what it actually means to own a system end-to-end. The two ventures below shaped how I think about ML engineering as much as any paper or theorem.
 
@@ -25,12 +22,14 @@ Looking back, the most important thing I learned at Synthure wasn't technical, i
 ---
 
 ## Replays AI
-*Software Engineer, AI/ML · New York, NY · Sep 2025 to Apr 2026*
+*Cofounder & Software Engineer, AI/ML · New York, NY · Sep 2025 to May 2026*
 
 [Live platform → replays-ai.vercel.app](https://replays-ai.vercel.app/) · [Code → github.com/aravinds-kannappan/ReplaysAI](https://github.com/aravinds-kannappan/ReplaysAI)
 
 Sports media has a content-abundance problem: every game generates hours of footage, thousands of structured events, and an audience that wants personalized, contextual highlights, not a broadcast edited for the median fan. Replays AI grew from a recap generator into a personalized, agent-driven sports desk with no signup at all: a streaming feed, narrated highlight reels you can interrupt to ask questions during, a Monte-Carlo dream-team championship simulator, and AI game recaps, all keyed to the teams and players you pick and stored anonymously in the browser. Everything a fan consumes as fact (players, games, scores, play-by-play, box scores, season stats, news, and highlight clips) is real, live ESPN public-API data; the only modeled elements, like the championship forecast, are labeled as such.
 
-The backend is a stateless FastAPI app with no database: state is either fetched from ESPN, cached, or held client-side, which keeps it deployable as serverless functions. A single `SportsDataProvider` (`espn_public.py`) wraps every ESPN call behind typed functions, sitting behind a two-tier cache (a 60-second process-local dict plus an optional Redis that degrades silently when absent). The LLM layer is Anthropic-first (`claude-opus-4-8`, falling back through `claude-sonnet-4-6` and `claude-haiku-4-5`, then `gpt-4o-mini`), and every LLM path has a deterministic, data-backed fallback, so recaps, reel narration, and the in-app assistant all produce a grounded response with zero API keys configured and the app never hard-fails on a missing or timed-out model. Agents are LLM-backed roles rather than microservices: a beat-writer Recap, a Reel director that ranks real ESPN clips and writes per-clip narration spoken client-side, a CoachAgent and AnalystAgent that supply a chemistry read and an X-factor for the simulator, and an assistant that answers questions about the exact paused clip. The dream-team simulator derives a per-player rating vector from real ESPN season stats, applies the CoachAgent's chemistry multiplier, and runs 10,000 seeded, reproducible pure-Python seasons into championship odds and a playoff-round distribution.
+Our production pipeline stored more than five million play-by-play events in PostgreSQL. Replays reached 1,000 customers and $20,000 in annual recurring revenue.
+
+The public demo uses a stateless FastAPI app with no database: state is either fetched from ESPN, cached, or held client-side, which keeps it deployable as serverless functions. A single `SportsDataProvider` (`espn_public.py`) wraps every ESPN call behind typed functions, sitting behind a two-tier cache (a 60-second process-local dict plus an optional Redis that degrades silently when absent). The LLM layer is Anthropic-first (`claude-opus-4-8`, falling back through `claude-sonnet-4-6` and `claude-haiku-4-5`, then `gpt-4o-mini`), and every LLM path has a deterministic, data-backed fallback, so recaps, reel narration, and the in-app assistant all produce a grounded response with zero API keys configured and the app never hard-fails on a missing or timed-out model. Agents are LLM-backed roles rather than microservices: a beat-writer Recap, a Reel director that ranks real ESPN clips and writes per-clip narration spoken client-side, a CoachAgent and AnalystAgent that supply a chemistry read and an X-factor for the simulator, and an assistant that answers questions about the exact paused clip. The dream-team simulator derives a per-player rating vector from real ESPN season stats, applies the CoachAgent's chemistry multiplier, and runs 10,000 seeded, reproducible pure-Python seasons into championship odds and a playoff-round distribution.
 
 What Replays taught me above all else was to treat robustness and latency as first-class product requirements, not afterthoughts. Feed tiles, reel tiers, recaps, and simulation results are separate streamable endpoints so the UI fills in progressively instead of blocking on the slowest agent, and query keys are derived from the personalization inputs so results cache per fan. Some of the hardest bugs were about trusting real-world data rather than the model: ESPN's by-id endpoint sometimes labels a finished game as `scheduled`, so recaps and the reel list treat "both scores present" as played instead of trusting the status string. Working backward from a strict latency budget, and a rule that the product should degrade gracefully rather than go dark, shaped the entire system: parallel endpoints, a deterministic fallback behind every model, and deriving data live from ESPN so there is nothing to keep in sync. It also deepened my appreciation for the difference between a system that works and a system that scales: the former is a proof of concept, the latter is an engineering discipline.

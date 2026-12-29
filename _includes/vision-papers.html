@@ -1,0 +1,43 @@
+<div class="papers">
+  <article>
+    <svg class="paper-art" viewBox="0 0 440 132" aria-hidden="true">
+      <defs>
+        <pattern id="patches" width="13" height="13" patternUnits="userSpaceOnUse">
+          <rect x="1" y="1" width="11" height="11" rx="1" fill="currentColor"/>
+        </pattern>
+        <g id="patch-grid">
+          <rect width="104" height="104" fill="url(#patches)" opacity=".22"/>
+          <rect y="39" width="104" height="13" fill="url(#patches)"/>
+        </g>
+      </defs>
+      <use href="#patch-grid" x="67" y="14"/>
+      <use href="#patch-grid" transform="translate(373 14) rotate(90)"/>
+      <path d="M171 59.5 C213 59.5 220 12 275 12 S327 36 327 51" fill="none" stroke="currentColor" stroke-dasharray="3 4"/>
+      <g fill="var(--accent)">
+        <rect x="133" y="54" width="11" height="11" rx="1"/>
+        <rect x="322" y="54" width="11" height="11" rx="1"/>
+      </g>
+    </svg>
+    <span class="topic">Vision transformers · ICLR 2027</span>
+    <h3><a href="https://arxiv.org/abs/2610.13992">How Vision Transformers Represent Position</a></h3>
+    <p>We used sparse autoencoders and targeted interventions to study how models locate image patches. With absolute encodings, we found features for rows and columns. With rotary encodings, attention could rebuild missing position information.</p>
+  </article>
+  <article>
+    <svg class="paper-art" viewBox="0 0 440 132" aria-hidden="true">
+      <defs>
+        <g id="layers" fill="none" stroke="currentColor" stroke-width="1.2">
+          <ellipse rx="97" ry="33"/><ellipse rx="85" ry="28"/>
+          <ellipse rx="72" ry="23"/><ellipse rx="60" ry="18"/>
+          <ellipse rx="48" ry="13"/><ellipse rx="36" ry="8"/>
+        </g>
+      </defs>
+      <use href="#layers" transform="translate(154 66) rotate(-29)"/>
+      <use href="#layers" transform="translate(286 66) rotate(-29)"/>
+      <path d="M154 66h132" stroke="var(--accent)" stroke-dasharray="3 4"/>
+      <g fill="var(--accent)"><circle cx="154" cy="66" r="5"/><circle cx="286" cy="66" r="5"/></g>
+    </svg>
+    <span class="topic">Astronomy · NeurIPS 2026 workshop</span>
+    <h3><a href="https://arxiv.org/abs/2610.04130">Shared Geometry Is Not Shared Physics</a></h3>
+    <p>We compared 36 models trained on galaxy images and spectra. Models that grouped galaxies similarly could still disagree about their physical properties.</p>
+  </article>
+</div>

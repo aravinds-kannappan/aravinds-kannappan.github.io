@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ site.title }} Feed">
+  <link rel="icon" href="/images/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/profile.css">
+  <script defer src="/assets/js/profile.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/#about" aria-label="Aravind Kannappan, home">AK<img src="/images/star.svg" alt="" width="17" height="17"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <nav id="sections" aria-label="Sections">
+        <a href="/#about">About</a>
+        <a href="/#evals">AI evals</a>
+        <a href="/#research">Research</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#writing">Writing</a>
+      </nav>
+      <a class="cv" href="/files/cv.pdf">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>
+        View CV
+      </a>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    {% if page.url == "/" %}
+      {{ content }}
+    {% elsif page.collection == "posts" %}
+      {% include essay.html %}
+    {% else %}
+      <article class="archive">
+        <h1>{{ page.title | escape }}</h1>
+        {{ content }}
+      </article>
+    {% endif %}
+  </main>
+
+  <footer class="wrap">
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="/cv/">HTML CV</a>
+    <a href="/year-archive/">All posts</a>
+    <a href="#main">Back to top</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<a class="writing-row" href="{{ post.url }}">
+  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time>
+  <span>{{ post.title | escape }}</span>
+</a>
